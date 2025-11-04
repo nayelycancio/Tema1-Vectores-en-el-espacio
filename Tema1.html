@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Vectores en el Espacio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0047ab;
+            text-align: center;
+            border-bottom: 2px solid #0047ab;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0047ab;
+            margin-top: 30px;
+        }
+        .formula {
+            background-color: #e6f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #0047ab;
+        }
+        
+        .ejercicio-panel {
+            margin: 15px 0;
+            border: 1px solid #0047ab;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .panel-header {
+            background-color: #0047ab;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .panel-content {
+            display: none;
+            padding: 15px;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .panel-content.active {
+            display: block;
+        }
+
+        .animation-container {
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            position: relative;
+        }
+
+        .vector-animation {
+            width: 100%;
+            height: 100%;
+        }
+
+        .axis-label {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* author name (ajuste de tamaño) */
+        .author {
+            position: fixed;
+            right: 15px;
+            bottom: 10px;
+            font-size: 14px;
+            color: #444;
+            opacity: 0.9;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vectores en el Espacio</h1>
+
+        <h2>1.1 Definición de un vector en el plano y en el espacio</h2>
+        <p>Un vector es un segmento de recta dirigido que tiene magnitud y dirección.</p>
+        <div class="formula">
+            <strong>Notación:</strong><br>
+            v = (x, y) en R² [plano]<br>
+            v = (x, y, z) en R³ [espacio]
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.1: Representación de un vector</h3>
+                <p>Representar el vector v = (3,4) en el plano cartesiano</p>
+                <div class="animation-container">
+                    <canvas id="canvas1" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución:</strong></p>
+                <ol>
+                    <li>Ubicamos el origen O(0,0)</li>
+                    <li>Nos desplazamos 3 unidades en x (dirección positiva)</li>
+                    <li>Nos desplazamos 4 unidades en y (dirección positiva)</li>
+                    <li>La flecha representa el vector v = (3,4)</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>1.2 Álgebra vectorial y su geometría</h2>
+        <p>Operaciones básicas con vectores:</p>
+        <div class="formula">
+            <strong>Suma de vectores:</strong><br>
+            v + w = (x₁ + x₂, y₁ + y₂, z₁ + z₂)<br><br>
+            <strong>Multiplicación por escalar:</strong><br>
+            kv = (kx, ky, kz)
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.2: Suma de vectores</h3>
+                <p>Sumar los vectores v = (2,1) y w = (1,2) usando el método del paralelogramo</p>
+                <div class="animation-container">
+                    <canvas id="canvas2" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución:</strong></p>
+                <ol>
+                    <li>Dibujamos el vector v = (2,1) en azul</li>
+                    <li>Desde el punto final de v, dibujamos w = (1,2) en verde</li>
+                    <li>El vector resultante v+w = (3,3) se muestra en rojo</li>
+                    <li>La suma se verifica: (2,1) + (1,2) = (3,3)</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>1.3 Producto escalar y vectorial</h2>
+        <div class="formula">
+            <strong>Producto escalar:</strong><br>
+            v · w = x₁x₂ + y₁y₂ + z₁z₂<br><br>
+            <strong>Producto vectorial:</strong><br>
+            v × w = (y₁z₂ - z₁y₂, z₁x₂ - x₁z₂, x₁y₂ - y₁x₂)
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto - R²
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.3.1: Producto Escalar en R²</h3>
+                <p>Calcular el producto escalar de v = (2,3) y w = (1,2) y el ángulo entre ellos</p>
+                <div class="animation-container">
+                    <canvas id="canvas3" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución R²:</strong></p>
+                <ol>
+                    <li>v·w = (2)(1) + (3)(2)</li>
+                    <li>v·w = 2 + 6 = 8</li>
+                    <li>|v| = √(2² + 3²) = √13</li>
+                    <li>|w| = √(1² + 2²) = √5</li>
+                    <li>cos θ = 8/(√13√5) ≈ 0.95</li>
+                    <li>θ ≈ 17.8°</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Reemplazo: desde 1.4 hasta 1.6: ahora TODOS los ejemplos son en R² -->
+        <h2>1.4 Ecuación de la recta</h2>
+        <div class="formula">
+            <strong>Forma vectorial (R²):</strong><br>
+            r(t) = P + tv<br><br>
+            <strong>Forma paramétrica:</strong><br>
+            x = x₀ + at<br>
+            y = y₀ + bt
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto - R²
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.4.1: Recta en R²</h3>
+                <p>Hallar la ecuación de la recta que pasa por P(1,2) con vector director v = (2,1) y mostrarla en la gráfica</p>
+                <div class="animation-container">
+                    <canvas id="canvas5" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución R²:</strong></p>
+                <ol>
+                    <li>r(t) = (1,2) + t(2,1)</li>
+                    <li>x = 1 + 2t,  y = 2 + t</li>
+                    <li>Forma implícita: y - 2 = ½(x - 1)</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>1.5 Ecuación del plano (ejemplo en R²: recta a partir de dos puntos)</h2>
+        <div class="formula">
+            <strong>En R² (recta):</strong><br>
+            Ax + By + C = 0
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto - R²
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.5: Recta que pasa por dos puntos</h3>
+                <p>Encontrar la ecuación de la recta que pasa por P(1,0) y Q(0,1) y mostrarla</p>
+                <div class="animation-container">
+                    <canvas id="canvas6" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución R²:</strong></p>
+                <ol>
+                    <li>P(1,0), Q(0,1) → pendiente m = (1-0)/(0-1) = -1</li>
+                    <li>Ecuación: y = -x + 1</li>
+                    <li>Forma general: x + y - 1 = 0</li>
+                </ol>
+            </div>
+        </div>
+
+        <h2>1.6 Aplicaciones</h2>
+        <div class="formula">
+            <strong>Distancia punto a recta (R²):</strong><br>
+            d = |Ax₀ + By₀ + C| / √(A² + B²)<br><br>
+            <strong>Ángulo entre vectores:</strong><br>
+            cos θ = (v·w) / (|v||w|)
+        </div>
+        <div class="ejercicio-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                Ver ejercicio resuelto - R²
+            </div>
+            <div class="panel-content">
+                <h3>Ejemplo 1.6.1: Ángulo entre vectores en R²</h3>
+                <p>Calcular y mostrar el ángulo entre v = (1,1) y w = (2,0)</p>
+                <div class="animation-container">
+                    <canvas id="canvas8" class="vector-animation"></canvas>
+                </div>
+                <p><strong>Solución R²:</strong></p>
+                <ol>
+                    <li>v·w = 2, |v| = √2, |w| = 2 → cos θ = 1/√2 → θ = 45°</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Autor -->
+    <div class="author">Nayely Cancio Bautista</div>
+
+    <script>
+        function togglePanel(element) {
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+            
+            // Initialize animation when panel opens
+            if (content.classList.contains('active')) {
+                const canvas = content.querySelector('canvas');
+                if (canvas) initializeCanvas(canvas);
+            }
+        }
+
+        function drawGrid(ctx, width, height) {
+            // Draw axes
+            ctx.strokeStyle = '#ccc';
+            ctx.beginPath();
+            
+            // Y axis
+            ctx.moveTo(width/2, 0);
+            ctx.lineTo(width/2, height);
+            
+            // X axis
+            ctx.moveTo(0, height/2);
+            ctx.lineTo(width, height/2);
+            ctx.stroke();
+
+            // Draw numbers on axes
+            ctx.fillStyle = '#666';
+            ctx.font = '12px Arial';
+            
+            // X axis numbers
+            for(let x = -5; x <= 5; x++) {
+                if(x !== 0) {
+                    ctx.fillText(x, width/2 + x * 30, height/2 + 20);
+                }
+            }
+            
+            // Y axis numbers
+            for(let y = -5; y <= 5; y++) {
+                if(y !== 0) {
+                    ctx.fillText(-y, width/2 - 20, height/2 + y * 30);
+                }
+            }
+
+            // Origin
+            ctx.fillText('O', width/2 - 15, height/2 + 15);
+        }
+
+        function drawVector(ctx, startX, startY, endX, endY, color = '#0047ab', label = '') {
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            
+            // Draw line
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+            
+            // Draw arrow head
+            const angle = Math.atan2(endY - startY, endX - startX);
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(endX - 10 * Math.cos(angle - Math.PI/6), endY - 10 * Math.sin(angle - Math.PI/6));
+            ctx.lineTo(endX - 10 * Math.cos(angle + Math.PI/6), endY - 10 * Math.sin(angle + Math.PI/6));
+            ctx.closePath();
+            ctx.fill();
+
+            // Add vector label
+            if(label) {
+                ctx.fillText(label, endX + 5, endY - 5);
+            }
+        }
+
+        function animateVector(ctx, startX, startY, endX, endY, color, label, progress) {
+            const currentEndX = startX + (endX - startX) * progress;
+            const currentEndY = startY + (endY - startY) * progress;
+            drawVector(ctx, startX, startY, currentEndX, currentEndY, color, label);
+        }
+
+        // filepath: c:\Users\HP\Downloads\topicos\Tema1.html
+        // Reemplazar la función initializeCanvas por la versión R² completa (sin canvas4)
+        function initializeCanvas(canvas) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const scale = 30; // pixels por unidad
+            let progress = 0;
+            const cx = width / 2;
+            const cy = height / 2;
+
+            function toCanvas(p) { // convierte {x,y} (unidades matemáticas) a coordenadas del canvas
+                return { x: cx + p.x * scale, y: cy - p.y * scale };
+            }
+
+            function drawGridLocal() {
+                drawGrid(ctx, width, height);
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                drawGridLocal();
+
+                if (canvas.id === 'canvas8') {
+                    // Vectores en R²: v = (1,1), w = (2,0)
+                    const vVec = { x: 1, y: 1 };
+                    const wVec = { x: 2, y: 0 };
+
+                    // posiciones finales en canvas
+                    const vEnd = toCanvas(vVec);
+                    const wEnd = toCanvas(wVec);
+
+                    // Animación en bucle con fases
+                    // - 0..0.45: crecimiento de vectores
+                    // - 0.45..0.85: barrido del arco angular
+                    // - 0.85..1.0: mostrar resultados y punto indicador moviéndose
+                    const growT = Math.min(1, progress / 0.45);
+                    const arcT = Math.max(0, Math.min(1, (progress - 0.45) / 0.4));
+                    const showT = progress > 0.85;
+
+                    // dibujar vectores animados (crecen desde origen)
+                    animateVector(ctx, cx, cy, vEnd.x, vEnd.y, '#0047ab', 'v(1,1)', growT);
+                    animateVector(ctx, cx, cy, wEnd.x, wEnd.y, '#2ecc71', 'w(2,0)', growT);
+
+                    // puntos móviles sobre vectores para dar sensación de movimiento
+                    const pulseT = (Math.sin(progress * Math.PI * 2 * 1.5) + 1) / 2; // 0..1..0
+                    if (growT > 0.1) {
+                        const dotVx = cx + (vEnd.x - cx) * Math.min(growT, 1) * (0.3 + 0.7 * pulseT);
+                        const dotVy = cy + (vEnd.y - cy) * Math.min(growT, 1) * (0.3 + 0.7 * pulseT);
+                        ctx.fillStyle = '#003f8a';
+                        ctx.beginPath();
+                        ctx.arc(dotVx, dotVy, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                    }
+                    if (growT > 0.1) {
+                        const dotWx = cx + (wEnd.x - cx) * Math.min(growT, 1) * (0.3 + 0.7 * (1 - pulseT));
+                        const dotWy = cy + (wEnd.y - cy) * Math.min(growT, 1) * (0.3 + 0.7 * (1 - pulseT));
+                        ctx.fillStyle = '#2a9d60';
+                        ctx.beginPath();
+                        ctx.arc(dotWx, dotWy, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                    }
+
+                    // calcular ángulos reales (en coordenadas matemáticas)
+                    const angleV = Math.atan2(vVec.y, vVec.x); // radianes
+                    const angleW = Math.atan2(wVec.y, wVec.x);
+                    // arco de menor recorrido entre w -> v (positivo sentido anti-horario)
+                    let startA = angleW;
+                    let endA = angleV;
+                    if (endA < startA) endA += Math.PI * 2;
+                    const fullArc = endA - startA; // valor positivo
+
+                    // dibujar arco progresivo
+                    if (arcT > 0) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = '#333';
+                        ctx.lineWidth = 2;
+                        const arcRadius = 40;
+                        const aStart = -startA;
+                        const aEnd = -(startA + fullArc * arcT);
+                        ctx.arc(cx, cy, arcRadius, aStart, aEnd, true);
+                        ctx.stroke();
+
+                        // punto que recorre el arco para indicar barrido
+                        const sweepAngle = startA + fullArc * arcT;
+                        const sweepCanvasAngle = -sweepAngle;
+                        const sx = cx + arcRadius * Math.cos(sweepCanvasAngle);
+                        const sy = cy + arcRadius * Math.sin(sweepCanvasAngle);
+                        ctx.fillStyle = '#000';
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, 5, 0, 2 * Math.PI);
+                        ctx.fill();
+                    }
+
+                    // mostrar etiqueta numérica del ángulo al finalizar (en grados)
+                    if (showT) {
+                        const deg = Math.round((fullArc * 180 / Math.PI) * 100) / 100;
+                        ctx.fillStyle = '#222';
+                        ctx.font = '14px Arial';
+                        ctx.fillText('θ = ' + deg + '°', cx + 48, cy - 8);
+                        // mostrar cálculo breve
+                        ctx.font = '12px Arial';
+                        ctx.fillText('cos θ = (v·w)/(|v||w|)', cx - 120, cy + 100);
+                        const dot = vVec.x * wVec.x + vVec.y * wVec.y;
+                        const mv = Math.sqrt(vVec.x * vVec.x + vVec.y * vVec.y);
+                        const mw = Math.sqrt(wVec.x * wVec.x + wVec.y * wVec.y);
+                        const cosVal = Math.round((dot / (mv * mw)) * 1000) / 1000;
+                        ctx.fillText('v·w = ' + dot + '   |v|=' + Math.round(mv * 1000) / 1000 + '   |w|=' + Math.round(mw * 1000) / 1000, cx - 120, cy + 116);
+                        ctx.fillText('cos θ = ' + cosVal, cx - 120, cy + 132);
+                    }
+                }
+
+                // otros canvas manejados por la función original...
+                else if (canvas.id === 'canvas1') {
+                    const v = toCanvas({ x: 3, y: 4 });
+                    animateVector(ctx, cx, cy, v.x, v.y, '#0047ab', 'v(3,4)', Math.min(progress, 1));
+                }
+
+                else if (canvas.id === 'canvas2') {
+                    const vEnd = toCanvas({ x: 2, y: 1 });
+                    const wEndFromV = toCanvas({ x: 3, y: 3 }); // v+w
+                    // v desde origen
+                    const t1 = Math.min(1, progress * 1.2);
+                    animateVector(ctx, cx, cy, vEnd.x, vEnd.y, '#0047ab', 'v', t1);
+                    // w desde la punta de v (aparece después)
+                    if (progress > 0.45) {
+                        const t = Math.min(1, (progress - 0.45) / 0.55);
+                        animateVector(ctx, vEnd.x, vEnd.y, wEndFromV.x, wEndFromV.y, '#2ecc71', 'w', t);
+                    }
+                    // resultante desde origen
+                    if (progress > 0.8) {
+                        const t2 = Math.min(1, (progress - 0.8) / 0.2);
+                        animateVector(ctx, cx, cy, wEndFromV.x, wEndFromV.y, '#e74c3c', 'v+w', t2);
+                    }
+                }
+
+                else if (canvas.id === 'canvas3') {
+                    const v = toCanvas({ x: 2, y: 3 });
+                    const w = toCanvas({ x: 1, y: 2 });
+                    const t = Math.min(1, progress * 1.1);
+                    animateVector(ctx, cx, cy, v.x, v.y, '#0047ab', 'v', t);
+                    animateVector(ctx, cx, cy, w.x, w.y, '#2ecc71', 'w', t);
+                    if (progress > 0.75) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = '#333';
+                        ctx.arc(cx, cy, 40, Math.atan2(v.y - cy, v.x - cx), Math.atan2(w.y - cy, w.x - cx));
+                        ctx.stroke();
+                        ctx.fillStyle = '#222';
+                        ctx.fillText('θ ≈ 17.8°', cx + 30, cy - 30);
+                        ctx.fillText('v·w = 8', cx - 120, cy - 110);
+                    }
+                }
+
+                else if (canvas.id === 'canvas5') {
+                    // Recta r(t) = (1,2) + t(2,1)
+                    const P = toCanvas({ x: 1, y: 2 });
+                    const dirPoint = toCanvas({ x: 1 + 2, y: 2 + 1 });
+                    if (progress > 0.05) {
+                        ctx.fillStyle = '#0047ab';
+                        ctx.beginPath();
+                        ctx.arc(P.x, P.y, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.fillText('P(1,2)', P.x + 6, P.y - 6);
+                    }
+                    if (progress > 0.15) {
+                        const t = Math.min(1, (progress - 0.15) / 0.4);
+                        animateVector(ctx, P.x, P.y, dirPoint.x, dirPoint.y, '#0047ab', 'v', t);
+                    }
+                    if (progress > 0.6) {
+                        const t2 = Math.min(1, (progress - 0.6) / 0.4);
+                        const a = toCanvas({ x: -3, y: -0.5 });
+                        const b = toCanvas({ x: 7, y: 4 });
+                        ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(a.x + (b.x - a.x) * t2, a.y + (b.y - a.y) * t2);
+                        ctx.stroke();
+                    }
+                }
+
+                else if (canvas.id === 'canvas6') {
+                    // Recta por P(1,0) y Q(0,1) -> y = -x + 1
+                    const P = toCanvas({ x: 1, y: 0 });
+                    const Q = toCanvas({ x: 0, y: 1 });
+                    if (progress > 0.1) {
+                        ctx.fillStyle = '#0047ab';
+                        ctx.beginPath();
+                        ctx.arc(P.x, P.y, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.fillText('P(1,0)', P.x + 6, P.y + 4);
+                    }
+                    if (progress > 0.25) {
+                        ctx.fillStyle = '#2ecc71';
+                        ctx.beginPath();
+                        ctx.arc(Q.x, Q.y, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.fillText('Q(0,1)', Q.x + 6, Q.y - 6);
+                    }
+                    if (progress > 0.4) {
+                        const t = Math.min(1, (progress - 0.4) / 0.35);
+                        const a = toCanvas({ x: -4, y: 5 });
+                        const b = toCanvas({ x: 5, y: -4 });
+                        ctx.strokeStyle = '#e67e22';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+                        ctx.stroke();
+                        if (t > 0.9) {
+                            ctx.fillStyle = '#222';
+                            ctx.fillText('x + y - 1 = 0', a.x + 10, a.y + 10);
+                        }
+                    }
+                }
+
+                // control de avance y repetición
+                if (canvas.id === 'canvas8') {
+                    // bucle continuo para la animación del subtema 1.6
+                    // reducido de 0.02 a 0.01 para hacerlo más lento
+                    progress += 0.01;
+                    if (progress > 1) progress = 0;
+                    requestAnimationFrame(animate);
+                } else {
+                    progress += 0.01;
+                    if (progress <= 1) requestAnimationFrame(animate);
+                }
+            }
+
+            progress = 0;
+            animate();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach(canvas => {
+                canvas.width = 300;
+                canvas.height = 300;
+            });
+        });
+    </script>
+</body>
+</html>
